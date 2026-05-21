@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEA 총무파트 업무 대시보드</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Malgun Gothic', sans-serif; background: #f0f4f8; color: #333; }
+    header { background: #17375A; color: white; padding: 20px 30px; }
+    header h1 { font-size: 20px; }
+    header p { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .card h2 { font-size: 15px; color: #17375A; border-bottom: 2px solid #4BACC6; padding-bottom: 8px; margin-bottom: 14px; }
+    .task { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+    .task:last-child { border-bottom: none; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: bold; }
+    .red    { background: #fee2e2; color: #dc2626; }
+    .yellow { background: #fef9c3; color: #ca8a04; }
+    .green  { background: #dcfce7; color: #16a34a; }
+    .blue   { background: #dbeafe; color: #2563eb; }
+    .progress-wrap { margin: 10px 0; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .progress-bar { background: #e5e7eb; border-radius: 4px; height: 10px; }
+    .progress-fill { height: 10px; border-radius: 4px; background: #4BACC6; }
+    .schedule-item { font-size: 13px; padding: 6px 0; border-bottom: 1px solid #f0f0f0; }
+    .schedule-item:last-child { border-bottom: none; }
+    .date-tag { font-size: 11px; color: #888; margin-right: 8px; }
+    .updated { text-align: right; font-size: 11px; color: #aaa; margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SEA 인사총무팀 — 총무파트 업무 대시보드</h1>
+  <p>파트장: 조재현 차장 | 2026년</p>
+</header>
+
+<div class="container">
+  <div class="grid">
+
+    <!-- 파트원 업무현황 -->
+    <div class="card">
+      <h2>파트원 주요 업무현황</h2>
+      <div class="task"><span>홍과장 — 아산공장 이전 TF</span><span class="badge red">진행중</span></div>
+      <div class="task"><span>이주임 — 유해화학물질 관리대장</span><span class="badge yellow">검토중</span></div>
+      <div class="task"><span>최대리 — 고정자산 재고조사</span><span class="badge red">진행중</span></div>
+      <div class="task"><span>파트장 — ISO45001 자체구축</span><span class="badge blue">진행중</span></div>
+    </div>
+
+    <!-- 프로젝트 진행률 -->
+    <div class="card">
+      <h2>프로젝트 진행률</h2>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>ISO 45001 인증구축</span><span>35%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:35%"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>아산공장 이전</span><span>20%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>고정자산 재고조사</span><span>60%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>구미 인허가 5종</span><span>45%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+      </div>
+    </div>
+
+    <!-- 주요 일정 -->
+    <div class="card">
+      <h2>주요 일정 · 법정기한</h2>
+      <div class="schedule-item"><span class="date-tag">05/30</span>🔴 압력용기 안전검사 신청</div>
+      <div class="schedule-item"><span class="date-tag">06/15</span>🟡 산업안전보건위원회</div>
+      <div class="schedule-item"><span class="date-tag">06/30</span>🟡 상반기 안전보건 교육</div>
+      <div class="schedule-item"><span class="date-tag">07/31</span>🔵 ISO 45001 내부심사</div>
+      <div class="schedule-item"><span class="date-tag">11/30</span>🔵 ISO 45001 인증심사</div>
+    </div>
+
+    <!-- 인허가 현황 -->
+    <div class="card">
+      <h2>인허가 현황 (구미 2026)</h2>
+      <div class="task"><span>대기배출시설 설치허가</span><span class="badge yellow">진행중</span></div>
+      <div class="task"><span>폐수배출시설 신고</span><span class="badge green">완료</span></div>
+      <div class="task"><span>유해화학물질 영업허가</span><span class="badge red">검토필요</span></div>
+      <div class="task"><span>소방시설 완공검사</span><span class="badge blue">준비중</span></div>
+      <div class="task"><span>전기안전관리 선임</span><span class="badge yellow">진행중</span></div>
+    </div>
+
+  </div>
+  <div class="updated">마지막 업데이트: 2026-05-21 | 조재현 차장</div>
+</div>
+
+</body>
+</html>
